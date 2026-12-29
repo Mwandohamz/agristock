@@ -5,7 +5,7 @@ name: Build Flutter APK
 # written in, so this workflow is what actually compiles and verifies the mobile app.
 on:
   push:
-    branches: [main]
+    branches: [main, master]
     paths:
       - 'agristock_mobile/**'
       - '.github/workflows/build-mobile-apk.yml'
