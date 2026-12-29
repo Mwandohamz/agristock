@@ -1,0 +1,21 @@
+## .NET
+AgriStock.Api/bin/
+AgriStock.Api/obj/
+AgriStock.Api/*.db
+AgriStock.Api/*.db-*
+
+## Angular
+agristock-admin/node_modules/
+agristock-admin/dist/
+agristock-admin/.angular/
+
+## Flutter
+agristock_mobile/.dart_tool/
+agristock_mobile/.packages
+agristock_mobile/build/
+agristock_mobile/android/.gradle/
+agristock_mobile/android/app/build/
+
+## OS / editor
+.DS_Store
+*.swp
