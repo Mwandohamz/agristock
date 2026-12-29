@@ -45,9 +45,8 @@ jobs:
 
       - name: Build release APK
         working-directory: agristock_mobile
-        # API_BASE_URL points the compiled app at the live API on Render.
-        # Update this secret/value once the API is deployed.
-        run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL || 'https://REPLACE-WITH-RENDER-API-URL.onrender.com/api' }}
+        # Points the compiled app at the live API on Render.
+        run: flutter build apk --release --dart-define=API_BASE_URL=https://agristock-6h7e.onrender.com/api
 
       - name: Rename APK for a stable download link
         run: cp agristock_mobile/build/app/outputs/flutter-apk/app-release.apk agristock-mobile.apk

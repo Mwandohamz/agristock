@@ -10,7 +10,7 @@ import '../models/order.dart';
 // API while developing and the live Render URL once deployed:
 //   flutter build apk --dart-define=API_BASE_URL=https://your-api.onrender.com/api
 class ApiService {
-  static const _fallbackBaseUrl = 'https://REPLACE-WITH-RENDER-API-URL.onrender.com/api';
+  static const _fallbackBaseUrl = 'https://agristock-6h7e.onrender.com/api';
   static const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: _fallbackBaseUrl);
 
   Future<List<Product>> getProducts() async {

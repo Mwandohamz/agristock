@@ -6,9 +6,9 @@ A small distribution/inventory demo built with the same stack as Goldenlay Agri 
 
 ## Live links
 
-- Web admin: _TBD — deploying_
-- API + Swagger docs: _TBD — deploying_
-- Mobile APK: _TBD — first GitHub Actions build pending a push_
+- Web admin: https://goldenlay.netlify.app/
+- API + Swagger docs: https://agristock-6h7e.onrender.com/
+- Mobile APK: https://github.com/Mwandohamz/agristock/releases/latest/download/agristock-mobile.apk
 
 ## Run it locally
 
