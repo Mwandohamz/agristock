@@ -1,0 +1,12 @@
+# Render "Blueprint" — lets the API be deployed with one click from
+# https://dashboard.render.com/blueprints instead of clicking through
+# the manual "New Web Service" wizard.
+services:
+  - type: web
+    name: agristock-api
+    runtime: docker
+    repo: https://github.com/Mwandohamz/agristock
+    dockerfilePath: ./AgriStock.Api/Dockerfile
+    dockerContext: ./AgriStock.Api
+    plan: free
+    healthCheckPath: /health

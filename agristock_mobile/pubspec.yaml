@@ -1,0 +1,22 @@
+name: agristock_mobile
+description: AgriStock mobile app — browse stock and place orders (the "Boma"-style retailer app).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^8.1.6   # state management (the Flutter equivalent of NgRX used in the Angular admin app)
+  http: ^1.2.2           # calls to the same ASP.NET Core API the admin app uses
+  equatable: ^2.0.5      # lets Bloc states/events compare by value, not by reference
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

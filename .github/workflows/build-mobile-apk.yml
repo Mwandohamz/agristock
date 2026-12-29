@@ -1,0 +1,53 @@
+name: Build Flutter APK
+
+# Builds the AgriStock mobile app's APK on every push to main and publishes it
+# as a GitHub Release asset. Flutter isn't installed in the dev sandbox this was
+# written in, so this workflow is what actually compiles and verifies the mobile app.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'agristock_mobile/**'
+      - '.github/workflows/build-mobile-apk.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # needed to publish a release
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: stable
+
+      - name: Generate Android platform wrapper
+        working-directory: agristock_mobile
+        # flutter create on an existing project only ADDS what's missing (the android/ folder
+        # here) — it does not touch our existing pubspec.yaml or lib/ code.
+        run: flutter create --platforms=android --project-name agristock_mobile --org com.agristock .
+
+      - name: Install dependencies
+        working-directory: agristock_mobile
+        run: flutter pub get
+
+      - name: Build release APK
+        working-directory: agristock_mobile
+        # API_BASE_URL points the compiled app at the live API on Render.
+        # Update this secret/value once the API is deployed.
+        run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL || 'https://REPLACE-WITH-RENDER-API-URL.onrender.com/api' }}
+
+      - name: Rename APK for a stable download link
+        run: cp agristock_mobile/build/app/outputs/flutter-apk/app-release.apk agristock-mobile.apk
+
+      - name: Publish as latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mobile-build-${{ github.run_number }}
+          name: AgriStock Mobile build #${{ github.run_number }}
+          make_latest: true
+          files: agristock-mobile.apk
