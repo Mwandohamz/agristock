@@ -1,0 +1,30 @@
+<section class="page">
+  <header class="page-head">
+    <h2>Customers</h2>
+    <p class="subtitle">Retailers registered on the mobile app.</p>
+  </header>
+
+  <div class="panel">
+    @if (loading()) {
+      <p class="muted">Loading customers…</p>
+    } @else if (customers().length === 0) {
+      <p class="muted">No customers yet.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr><th></th><th>Name</th><th>Phone</th><th>Location</th></tr>
+        </thead>
+        <tbody>
+          @for (c of customers(); track c.id) {
+            <tr>
+              <td><span class="avatar-chip">{{ initials(c.name) }}</span></td>
+              <td>{{ c.name }}</td>
+              <td>{{ c.phone }}</td>
+              <td>{{ c.location }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</section>

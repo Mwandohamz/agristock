@@ -1,0 +1,51 @@
+<section class="page">
+  <header class="page-head">
+    <h2>Orders</h2>
+    <p class="subtitle">Every order placed from the mobile app, newest first. Click a row for line items.</p>
+  </header>
+
+  <div class="panel">
+    @if (loading()) {
+      <p class="muted">Loading orders…</p>
+    } @else if (orders().length === 0) {
+      <p class="muted">No orders yet — place one from the mobile app to see it here.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr><th>#</th><th>Customer</th><th>Date</th><th>Status</th><th>Payment</th><th>Total (ZMW)</th></tr>
+        </thead>
+        <tbody>
+          @for (o of orders(); track o.id) {
+            <tr class="order-row" (click)="toggle(o.id)">
+              <td>#{{ o.id }}</td>
+              <td>{{ o.customerName }}</td>
+              <td>{{ o.orderDate | date: 'medium' }}</td>
+              <td><span [class]="statusBadgeClass(o.status)">{{ o.status }}</span></td>
+              <td><span [class]="paymentChipClass(o.paymentMethod)"><span class="dot"></span>{{ o.paymentMethod }}</span></td>
+              <td>{{ o.totalAmount | number: '1.2-2' }}</td>
+            </tr>
+            @if (expanded() === o.id) {
+              <tr class="detail-row">
+                <td colspan="6">
+                  <table class="items-table">
+                    <thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead>
+                    <tbody>
+                      @for (i of o.items; track i.productId) {
+                        <tr>
+                          <td>{{ i.productName }}</td>
+                          <td>{{ i.quantity }}</td>
+                          <td>{{ i.unitPriceAtOrderTime | number: '1.2-2' }}</td>
+                          <td>{{ i.lineTotal | number: '1.2-2' }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</section>

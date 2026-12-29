@@ -21,5 +21,10 @@ public class Order
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
     public decimal TotalAmount { get; set; }
 
+    // How the retailer paid — chosen on the mobile app's checkout screen.
+    // A demo flow (no real payment gateway is wired up), but the choice is stored
+    // for real, so the admin's Orders list shows exactly what was selected.
+    public string PaymentMethod { get; set; } = "Cash on Delivery";
+
     public List<OrderItem> Items { get; set; } = new();
 }

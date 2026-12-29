@@ -1,9 +1,57 @@
-<header class="topbar">
-  <strong>{{ title }}</strong>
-  <nav>
-    <a routerLink="/products">Inventory</a>
-    <a routerLink="/orders">Orders</a>
-  </nav>
-</header>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">🥚</span>
+      <span class="brand-text">
+        <strong>AgriStock</strong>
+        <small>Admin</small>
+      </span>
+    </div>
 
-<router-outlet />
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span class="icon">◧</span> Dashboard
+      </a>
+      <a routerLink="/products" routerLinkActive="active">
+        <span class="icon">▦</span> Inventory
+      </a>
+      <a routerLink="/customers" routerLinkActive="active">
+        <span class="icon">◔</span> Customers
+      </a>
+      <a routerLink="/orders" routerLinkActive="active">
+        <span class="icon">▤</span> Orders
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Internal ops tool — demo build
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-spacer"></div>
+
+      <div class="profile" (click)="profileOpen.set(!profileOpen())">
+        <span class="avatar">{{ demoUser.initials }}</span>
+        <span class="profile-name">{{ demoUser.name }}</span>
+        <span class="chevron" [class.open]="profileOpen()">⌄</span>
+
+        @if (profileOpen()) {
+          <div class="profile-menu" (click)="$event.stopPropagation()">
+            <div class="profile-menu-header">
+              <strong>{{ demoUser.name }}</strong>
+              <small>{{ demoUser.email }}</small>
+            </div>
+            <button type="button">Account settings</button>
+            <button type="button">Sign out</button>
+          </div>
+        }
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

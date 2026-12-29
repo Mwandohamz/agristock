@@ -52,7 +52,12 @@ public class OrdersController : ControllerBase
 
         using var transaction = await _db.Database.BeginTransactionAsync();
 
-        var order = new Order { CustomerId = request.CustomerId, Status = OrderStatus.Pending };
+        var order = new Order
+        {
+            CustomerId = request.CustomerId,
+            Status = OrderStatus.Pending,
+            PaymentMethod = string.IsNullOrWhiteSpace(request.PaymentMethod) ? "Cash on Delivery" : request.PaymentMethod
+        };
         decimal total = 0;
 
         foreach (var line in request.Items)
@@ -107,6 +112,7 @@ public class OrdersController : ControllerBase
         o.OrderDate,
         o.Status.ToString(),
         o.TotalAmount,
+        o.PaymentMethod,
         o.Items.Select(i => new OrderItemDto(
             i.ProductId,
             i.Product?.Name ?? "",

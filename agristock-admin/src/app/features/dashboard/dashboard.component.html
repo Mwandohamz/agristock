@@ -1,0 +1,65 @@
+<section class="page">
+  <header class="page-head">
+    <h2>Dashboard</h2>
+    <p class="subtitle">A quick read of how the business is doing right now.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span class="stat-label">Products in catalogue</span>
+      <span class="stat-value">{{ products().length }}</span>
+      <a routerLink="/products" class="stat-link">View inventory →</a>
+    </div>
+
+    <div class="stat-card" [class.warn]="lowStockCount() > 0">
+      <span class="stat-label">Low stock alerts</span>
+      <span class="stat-value">{{ lowStockCount() }}</span>
+      <a routerLink="/products" class="stat-link">Review stock →</a>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Registered retailers</span>
+      <span class="stat-value">{{ customers().length }}</span>
+      <a routerLink="/customers" class="stat-link">View customers →</a>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Orders (last 7 days)</span>
+      <span class="stat-value">{{ ordersThisWeek() }}</span>
+      <a routerLink="/orders" class="stat-link">View orders →</a>
+    </div>
+
+    <div class="stat-card accent">
+      <span class="stat-label">Total revenue</span>
+      <span class="stat-value">ZMW {{ totalRevenue() | number: '1.2-2' }}</span>
+      <span class="stat-link muted">Across {{ orders().length }} orders</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Recent orders</h3>
+
+    @if (loadingSecondary()) {
+      <p class="muted">Loading…</p>
+    } @else if (recentOrders().length === 0) {
+      <p class="muted">No orders yet.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr><th>#</th><th>Customer</th><th>Date</th><th>Status</th><th>Total (ZMW)</th></tr>
+        </thead>
+        <tbody>
+          @for (o of recentOrders(); track o.id) {
+            <tr>
+              <td>#{{ o.id }}</td>
+              <td>{{ o.customerName }}</td>
+              <td>{{ o.orderDate | date: 'mediumDate' }}</td>
+              <td><span [class]="statusBadgeClass(o.status)">{{ o.status }}</span></td>
+              <td>{{ o.totalAmount | number: '1.2-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</section>

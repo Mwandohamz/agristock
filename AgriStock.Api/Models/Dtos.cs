@@ -10,8 +10,8 @@ public record CreateProductRequest(string Name, string Sku, string Category, dec
 
 public record CreateOrderItemRequest(int ProductId, int Quantity);
 
-public record CreateOrderRequest(int CustomerId, List<CreateOrderItemRequest> Items);
+public record CreateOrderRequest(int CustomerId, List<CreateOrderItemRequest> Items, string? PaymentMethod = null);
 
 public record OrderItemDto(int ProductId, string ProductName, int Quantity, decimal UnitPriceAtOrderTime, decimal LineTotal);
 
-public record OrderDto(int Id, int CustomerId, string CustomerName, DateTime OrderDate, string Status, decimal TotalAmount, List<OrderItemDto> Items);
+public record OrderDto(int Id, int CustomerId, string CustomerName, DateTime OrderDate, string Status, decimal TotalAmount, string PaymentMethod, List<OrderItemDto> Items);

@@ -56,6 +56,13 @@ namespace AgriStock.Api.Migrations
                             Location = "Luanshya",
                             Name = "Baluba Fresh Mart",
                             Phone = "0977000002"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Location = "Kitwe",
+                            Name = "Chambishi Grocers",
+                            Phone = "0977000003"
                         });
                 });
 
@@ -71,6 +78,10 @@ namespace AgriStock.Api.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("PaymentMethod")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
@@ -82,6 +93,35 @@ namespace AgriStock.Api.Migrations
                     b.HasIndex("CustomerId");
 
                     b.ToTable("Orders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CustomerId = 1,
+                            OrderDate = new DateTime(2026, 12, 20, 9, 15, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "MTN Mobile Money",
+                            Status = 3,
+                            TotalAmount = 725.00m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CustomerId = 2,
+                            OrderDate = new DateTime(2026, 12, 24, 13, 40, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Airtel Money",
+                            Status = 2,
+                            TotalAmount = 960.00m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CustomerId = 3,
+                            OrderDate = new DateTime(2026, 12, 27, 16, 5, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Status = 0,
+                            TotalAmount = 760.00m
+                        });
                 });
 
             modelBuilder.Entity("AgriStock.Api.Models.OrderItem", b =>
@@ -109,6 +149,40 @@ namespace AgriStock.Api.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("OrderItems");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            OrderId = 1,
+                            ProductId = 1,
+                            Quantity = 10,
+                            UnitPriceAtOrderTime = 45.00m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            OrderId = 1,
+                            ProductId = 2,
+                            Quantity = 5,
+                            UnitPriceAtOrderTime = 55.00m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            OrderId = 2,
+                            ProductId = 3,
+                            Quantity = 2,
+                            UnitPriceAtOrderTime = 480.00m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            OrderId = 3,
+                            ProductId = 4,
+                            Quantity = 20,
+                            UnitPriceAtOrderTime = 38.00m
+                        });
                 });
 
             modelBuilder.Entity("AgriStock.Api.Models.Product", b =>
@@ -173,6 +247,26 @@ namespace AgriStock.Api.Migrations
                             StockQuantity = 120,
                             Unit = "crate",
                             UnitPrice = 480.00m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Category = "Processed",
+                            Name = "Liquid Whole Egg - 1L Pouch",
+                            Sku = "EGG-LIQ-1L",
+                            StockQuantity = 200,
+                            Unit = "pouch",
+                            UnitPrice = 38.00m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Category = "Processed",
+                            Name = "Egg Powder - 1kg Pack",
+                            Sku = "EGG-PWD-1KG",
+                            StockQuantity = 80,
+                            Unit = "pack",
+                            UnitPrice = 165.00m
                         });
                 });
 

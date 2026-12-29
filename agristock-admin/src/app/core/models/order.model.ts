@@ -13,5 +13,6 @@ export interface Order {
   orderDate: string;
   status: 'Pending' | 'Confirmed' | 'OutForDelivery' | 'Delivered' | 'Cancelled';
   totalAmount: number;
+  paymentMethod: string;
   items: OrderItem[];
 }

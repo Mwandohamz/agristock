@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/product.dart';
 import '../models/order.dart';
+import '../models/cart_item.dart';
 
 // The one place in the app that knows the API's URL and JSON shapes —
 // exactly the same role ProductService/OrderService play in the Angular app.
@@ -22,20 +23,43 @@ class ApiService {
     return body.map((e) => Product.fromJson(e as Map<String, dynamic>)).toList();
   }
 
-  Future<OrderResult> placeOrder({required int customerId, required int productId, required int quantity}) async {
+  // Places a real order for the whole cart in one call — the API already
+  // supports multiple line items per order, so checkout is one request
+  // however many products are in the cart.
+  Future<Order> placeOrder({
+    required int customerId,
+    required List<CartItem> items,
+    required String paymentMethod,
+  }) async {
     final response = await http.post(
       Uri.parse('$baseUrl/orders'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode({
         'customerId': customerId,
-        'items': [
-          {'productId': productId, 'quantity': quantity}
-        ],
+        'paymentMethod': paymentMethod,
+        'items': items
+            .map((i) => {'productId': i.product.id, 'quantity': i.quantity})
+            .toList(),
       }),
     );
     if (response.statusCode != 201) {
-      throw Exception(jsonDecode(response.body)?.toString() ?? 'Order failed (${response.statusCode})');
+      throw Exception('Order failed (${response.statusCode}): ${response.body}');
     }
-    return OrderResult.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+    return Order.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  // Used by the Profile tab's order-history list. The API has no per-customer
+  // filter endpoint, so this fetches everything and filters client-side —
+  // perfectly fine at demo scale.
+  Future<List<Order>> getOrdersForCustomer(int customerId) async {
+    final response = await http.get(Uri.parse('$baseUrl/orders'));
+    if (response.statusCode != 200) {
+      throw Exception('Failed to load orders (${response.statusCode})');
+    }
+    final List<dynamic> body = jsonDecode(response.body) as List<dynamic>;
+    return body
+        .map((e) => Order.fromJson(e as Map<String, dynamic>))
+        .where((o) => o.customerId == customerId)
+        .toList();
   }
 }
