@@ -1,0 +1,17 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+  background: #1f3d1f;
+  color: white;
+  font-family: system-ui, sans-serif;
+
+  nav a {
+    color: #d7e9d7;
+    text-decoration: none;
+    margin-right: 1.25rem;
+
+    &:hover { color: white; }
+  }
+}
