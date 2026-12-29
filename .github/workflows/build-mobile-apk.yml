@@ -20,6 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The Gradle version Flutter's Android template ships (7.6.3) can't read class files
+      # from a too-new JDK — ubuntu-latest's default JDK caused exactly that failure
+      # ("Unsupported class file major version 69" = Java 25). Pin Java 17 explicitly.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
